@@ -1004,7 +1004,7 @@ handle_tar () {
 	#   -rw-r--r--  1 root     wheel            4 Sep 18  2021 foo
 	#   -rw-r--r--  1 root     root             7 Jul 27 00:22 bar
 	#   -rw-r--r--  1 reallylonguser alsoalonggroup       212 Apr 19  2021 baz
-	RAWTIME=$(tar tvf - | awk '{if (index($2, "/")) print $4 " " $5; else print $6 " " $7 " " $8;}' | sort -d | tail -1)
+	RAWTIME=$(tar tvf - 2>/dev/null | awk '{if (index($2, "/")) print $4 " " $5; else print $6 " " $7 " " $8;}' | sort -d | tail -1)
 	# $RAWTIME is like 2021-10-13 01:34 or 2021-10-13 01:34:12 (Busybox tar)
 	# or Sep 18 2021 (BSD tar) or Jul 27 00:22 (BSD tar)
 	# If we know it's GNU tar we could skip the normalization, but it's
@@ -1646,7 +1646,7 @@ for f in "$@" ; do
 				TYPE=torrent
 				;;
 
-			*.txz | *.tar.xz)
+			*.txz | *.tar.xz | *.mport)
 				TYPE=txz
 				;;
 

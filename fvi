@@ -449,6 +449,15 @@ for f in "$@" ; do
 			mpginfo -- "$f"
 			;;
 
+		# requires: sqlite3-tools
+		*.mport) filetype_label Midnight BSD ports package
+			TMPFILE=$(mktemp)
+			xz -dc < "$1" | tar -xOf - +CONTENTS.db > "$TMPFILE" 2>/dev/null
+			sqlite3 -separator ' = ' "$TMPFILE" 'SELECT field, value FROM meta;'
+			sqlite3 -line "$TMPFILE" 'SELECT * FROM packages;'
+			rm -f "$TMPFILE"
+			;;
+
 		# requires: binutils
 		*.o | *.a | *.so | *.so.? | *.so.?? | *.so.???)	filetype_label Object file/archive
 			objdump -afph -- "$f"

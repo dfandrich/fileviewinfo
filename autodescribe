@@ -1454,6 +1454,15 @@ comment_mov () {
 	comment_mp4 "$@"
 }
 
+# File type: mport (Midnight BSD ports package)
+# requires: sqlite3-tools
+comment_mport () {
+	TMPFILE=$(mktemp)
+	xz -dc < "$1" | tar -xOf - +CONTENTS.db > "$TMPFILE" 2>/dev/null
+	COMMENT=$(sqlite3 -separator ', ' "$TMPFILE" 'SELECT pkg, comment FROM packages LIMIT 1;' | sed 's/\\ / /g')
+	rm -f "$TMPFILE"
+}
+
 # File type: mscx (MuseScore music score)
 # requires: xmlstarlet
 comment_mscx () {
@@ -1937,6 +1946,8 @@ for f in "$@" ; do
 			*.mp3)	TYPE=mp3
 				;;
 			*.mp4 | *.m4a)	TYPE=mp4
+				;;
+			*.mport)	TYPE=mport
 				;;
 			*.mscx)	TYPE=mscx
 				;;
