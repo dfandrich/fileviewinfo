@@ -867,6 +867,26 @@ mtime_rpm () {
 	TIME=$(normalize_time_tz "@$RAWTIME")
 }
 
+# File type: rss (Really Simple Syndication)
+# requires: xmlstarlet
+mtime_rss () {
+	# First try Atom format (RFC 4287)
+	RAWTIME=$(xmlstarlet sel -N a=http://www.w3.org/2005/Atom -t -v '/a:feed/a:updated' < "$1")
+	# $RAWTIME is like 2026-11-28T00:54:17+00:00
+	if [ -z "$RAWTIME" ]; then
+		# Next try RSS 2.0 format
+		RAWTIME=$(xmlstarlet sel -t -v '/rss/channel/lastBuildDate' < "$1")
+		# $RAWTIME is like Fri, 07 Apr 2023 01:00:02 GMT
+		if [ -z "$RAWTIME" ]; then
+			# Next try RSS 2.0 format, alternate field
+			RAWTIME=$(xmlstarlet sel -t -v '/rss/channel/pubDate' < "$1")
+			# $RAWTIME is like Fri, 07 Apr 2023 01:00:02 GMT
+		fi
+	fi
+	# TODO: we could check all the entry dates and choose the most recent if nothing else
+	TIME=$(normalize_time_tz "$RAWTIME")
+}
+
 # File type: rtf (Rich Text Format file)
 mtime_rtf () {
 	RAWTIME="$(sed -E -n -e 's/^.*\{\\revtim\\yr([0-9]+)\\mo([0-9]+)\\dy([0-9]+)\\hr([0-9]+)\\min([0-9]+)\\sec([0-9]+)[^}]*\}.*/\1-\2-\3 \4:\5:\6/p' < "$1")"
@@ -1586,6 +1606,10 @@ for f in "$@" ; do
 
 			*.rpm)
 				TYPE=rpm
+				;;
+
+			*.rss | *.atom)
+				TYPE=rss
 				;;
 
 			*.rtf)
