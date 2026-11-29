@@ -629,6 +629,13 @@ mtime_mo () {
 	TIME=$(normalize_time_tz "$RAWTIME")
 }
 
+# File type: aiff (Audio Interchange File Format)
+# requires: exiftool
+mtime_aiff () {
+	# Uses exiftool that works just as well for this format
+	mtime_heif "$@"
+}
+
 # File type: wav (WAV audio)
 # requires: exiftool
 mtime_wav () {
@@ -1382,6 +1389,10 @@ for f in "$@" ; do
 
 			*.abw | *.zabw | *.abw.gz)
 				TYPE=abw
+				;;
+
+			*.aiff)
+				TYPE=aiff
 				;;
 
 			*.amf)
