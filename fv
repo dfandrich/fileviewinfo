@@ -434,9 +434,9 @@ for f in "$@" ; do
 			;;
 
 		# See http://www.rpm.org/
-		# requires: rpm
+		# requires: rpm || rpm2cpio, cpio
 		*.rpm | *.spm)	archive_label Red Hat RPM package
-			rpm -qlvp -- "$f"
+			rpm -qlvp -- "$f" || rpm2cpio -- "$f" | cpio -itv
 			;;
 
 		# (Obsolete format; from Red Hat Linux--NOT RHEL--distributions < 4.0)
