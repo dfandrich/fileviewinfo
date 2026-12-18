@@ -78,7 +78,7 @@ jobs:
           xmlstarlet
           zpaq
           zstd
-          make curl ca-certificates groff-base man2html-base bash busybox ksh toybox mmv mksh yash zsh
+          make curl ca-certificates groff-base locales-all man2html-base bash busybox ksh toybox mmv mksh yash zsh
       - name: 'Install extras'
         # zoo is no longer available in Ubuntu and must be installed manually
         # bgcode is too old in 24.04 and must be upgraded to the version in 26.04
@@ -94,6 +94,8 @@ jobs:
           python3 -m pip install --break-system-packages https://github.com/itkach/slob/archive/master.zip
       - name: 'Run tests'
         run: make check -k
+      - name: 'Run tests in different locale'
+        run: env LC_ALL=tr_TR LANG=tr_TR LANGUAGE=tr_TR make check -k
       - name: 'Run tests with ash'
         run: make check -k SHELL='busybox ash'
       - name: 'Run tests with bash'
