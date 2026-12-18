@@ -490,7 +490,7 @@ for f in "$@" ; do
 		# Also X.509 CA certificate .cacrt
 		# requires: openssl || java-X-openjdk
 		*.pem | *.cacrt | *.crt) filetype_label PEM certificate
-			openssl crl2pkcs7 -nocrl -certfile "$f" | openssl pkcs7 -print_certs -text -noout || keytool -printcert -v -file "$f"
+			openssl storeutl -text -noout -- "$f" || keytool -printcert -v -file "$f"
 			;;
 
 		# requires: pacman
