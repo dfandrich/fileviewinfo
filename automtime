@@ -565,8 +565,8 @@ mtime_kra () {
 # requires: gzip, xmlstarlet
 mtime_kmy () {
 	RAWTIME=$(gzip -dcf < "$1" | xmlstarlet sel -t -v /KMYMONEY-FILE/FILEINFO/LAST_MODIFIED_DATE/@date)
-	# $RAWTIME is like 2022-01-01
-	TIME="$RAWTIME"
+	# $RAWTIME is like 2022-01-01 or 2026-11-28T17:50:02-01:00
+	TIME="$(normalize_iso_time "$RAWTIME")"
 }
 
 # File type: lzh (lzh archive)
