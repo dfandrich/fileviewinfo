@@ -861,7 +861,9 @@ mtime_rar () {
 	# The time is displayed like 08:45:32,000000000 but it's not clear if the
 	# portion after the comma is sub-second time or something completely
 	# different, so it's just ignored
-	RAWTIME="$(unrar lta -idc -- "$1" | sed -E -n -e 's/^ *mtime: *//' -e 's/,.*$//p' | sort -d | tail -1)"
+	# Use capital -I since options are case insensitive and -i fails in the tr
+	# locale.
+	RAWTIME="$(unrar lta -Idc -- "$1" | sed -E -n -e 's/^ *mtime: *//' -e 's/,.*$//p' | sort -d | tail -1)"
 	# $RAWTIME is like 2021-10-13 08:45:32
 	TIME="$RAWTIME"
 }
