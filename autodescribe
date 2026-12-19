@@ -1527,7 +1527,7 @@ comment_otf () {
 # If artist is found, prepend it to the title like "Artist / Title"
 # requires: vorbis-tools
 comment_ogg () {
-	COMMENT=$(ogginfo -- "$1" | sed -n -E -e '/^[[:space:]]*(title|artist)=/p' | sort | sed -E -e 's/^[[:space:]]*[a-z]+=//' | sed '2i\
+	COMMENT=$(ogginfo -- "$1" | sed -n -E -e '/^[[:space:]]*(title|artist)=/p' | sort | sed -E -e 's/^[[:space:]]*[[:alpha:]]+=//' | sed '2i\
 /
 ' | trimspace)
 }
