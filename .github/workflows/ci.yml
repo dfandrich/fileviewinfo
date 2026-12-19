@@ -94,8 +94,6 @@ jobs:
           python3 -m pip install --break-system-packages https://github.com/itkach/slob/archive/master.zip
       - name: 'Run tests'
         run: make check -k
-      - name: 'Run tests in different locale'
-        run: env LC_NUMERIC=C LC_ADDRESS=tr_TR LC_COLLATE=tr_TR LC_CTYPE=tr_TR LC_IDENTIFICATION=tr_TR LC_MEASUREMENT=tr_TR LC_MESSAGES=tr_TR LC_MONETARY=tr_TR LC_NAME=tr_TR LC_PAPER=tr_TR LC_TELEPHONE=tr_TR LC_TIME=tr_TR LANG=tr_TR LANGUAGE=tr_TR make check -k # LC_NUMERIC avoids diffs in time output
       - name: 'Run tests with ash'
         run: make check -k SHELL='busybox ash'
       - name: 'Run tests with bash'
@@ -110,8 +108,18 @@ jobs:
         run: make check -k SHELL=yash
       - name: 'Run tests with zsh'
         run: make check -k SHELL=zsh
+      - name: 'Prepare for different locale'
+        run: |
+          cp -f test-autodescribe-expected test-autodescribe-expected.bak
+          # This test expects an "en" or "C" locale
+          sed -i \
+            -e '/testfiles\/type2.metainfo.xml/d' \
+            test-autodescribe-expected
+      - name: 'Run tests in different locale'
+        run: env LC_NUMERIC=C LC_ADDRESS=tr_TR LC_COLLATE=tr_TR LC_CTYPE=tr_TR LC_IDENTIFICATION=tr_TR LC_MEASUREMENT=tr_TR LC_MESSAGES=tr_TR LC_MONETARY=tr_TR LC_NAME=tr_TR LC_PAPER=tr_TR LC_TELEPHONE=tr_TR LC_TIME=tr_TR LANG=tr_TR LANGUAGE=tr_TR make check -k # LC_NUMERIC avoids diffs in time output
       - name: 'Prepare for Busybox'
         run: |
+          cp -f test-autodescribe-expected.bak test-autodescribe-expected
           mkdir -p "$PWD/bb"
           busybox --install -s "$PWD/bb"
           # These Busybox applets don't have the required features, so the native
