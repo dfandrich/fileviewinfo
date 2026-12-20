@@ -116,7 +116,7 @@ jobs:
             -e '/testfiles\/type2.metainfo.xml/d' \
             test-autodescribe-expected
       - name: 'Run tests in different locale'
-        run: env LC_NUMERIC=C LC_ADDRESS=tr_TR LC_COLLATE=tr_TR LC_CTYPE=tr_TR LC_IDENTIFICATION=tr_TR LC_MEASUREMENT=tr_TR LC_MESSAGES=tr_TR LC_MONETARY=tr_TR LC_NAME=tr_TR LC_PAPER=tr_TR LC_TELEPHONE=tr_TR LC_TIME=tr_TR LANG=tr_TR LANGUAGE=tr_TR make check -k # LC_NUMERIC avoids diffs in time output
+        run: env LC_NUMERIC=C LC_ADDRESS=tr_TR LC_COLLATE=tr_TR LC_CTYPE=tr_TR LC_IDENTIFICATION=tr_TR LC_MEASUREMENT=tr_TR LC_MESSAGES=tr_TR LC_MONETARY=tr_TR LC_NAME=tr_TR LC_PAPER=tr_TR LC_TELEPHONE=tr_TR LC_TIME=tr_TR LANG=tr_TR LANGUAGE=tr_TR make check -k  # LC_NUMERIC avoids time diffs
       - name: 'Prepare for Busybox'
         run: |
           cp -f test-autodescribe-expected.bak test-autodescribe-expected
