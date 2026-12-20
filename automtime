@@ -700,6 +700,18 @@ mtime_odf () {
 	fi
 }
 
+# File type: ovf (Open Virtualization Format)
+# requires: xmlstarlet
+mtime_ovf () {
+	# Return the most recent state change entry.
+	# This does a simple sort on the entries to find the most recent time, which
+	# fails if differing time zones are found; the hope is that a single,
+	# consistent time zone will always be found in a single file.
+	RAWTIME=$(xmlstarlet sel -N o=http://schemas.dmtf.org/ovf/envelope/1 -N vbox=http://www.virtualbox.org/ovf/machine -t -v /o:Envelope/o:VirtualSystem/vbox:Machine/@lastStateChange < "$1" | sort | tail -1)
+	# $RAWTIME is like 2026-11-28T00:54:17+00:00
+	TIME=$(normalize_time_tz "$RAWTIME")
+}
+
 # File type: patch (unified diff style patch)
 mtime_patch () {
 	# git-style format-patch
@@ -1567,6 +1579,11 @@ for f in "$@" ; do
 			*.sxw | *.sxc | *.sxi | *.sxd | *.sxm)
 			# *.otf is left off because it's much more commonly a font file
 				TYPE=odf
+				;;
+
+			*.ovf)
+				# Not to be confused with a TeX virtual font file
+				TYPE=ovf
 				;;
 
 			*.pbi)
