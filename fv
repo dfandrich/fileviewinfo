@@ -166,6 +166,12 @@ for f in "$@" ; do
 			arc v "$sf"
 			;;
 
+		# See https://github.com/dmsc/mkatr
+		# requires: mkatr
+		*.atr)	archive_label Atari disk image
+			lsatr "$sf"
+			;;
+
 		# requires: nspark
 		# Extension is really .arc, but that conflicts with SEA ARC
 		*.spark)	archive_label 'Archimedes Spark archive (RiscOS)'
