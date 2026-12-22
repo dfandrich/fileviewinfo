@@ -656,7 +656,7 @@ mtime_mov () {
 	# There are many possible fields that could be used as mtime. If a "modify"
 	# one exists, use that in preference to others by sorting. The odd sed
 	# replacement with AA and sort keys ensures that.
-	RAWTIME=$(LC_ALL=C exiftool -- "$1" | grep -E '^((Date/Time Original)|(Creation Date)|(Track (Create|Modify) Date)|(Media (Create|Modify) Date))' | sed 's@/@AA@' | sort -k1.6 | tail -1 | sed 's/^.*: //' )
+	RAWTIME=$(LC_ALL=C exiftool -- "$1" | grep -E '^((Date/Time Original)|(Creat(ion|e) Date)|(Track (Create|Modify) Date)|(Media (Create|Modify) Date))' | grep -v '\<0000:00:00 00:00:00\>' | sed 's@/@AA@' | sort -k1.6 | tail -1 | sed 's/^.*: //' )
 	# $RAWTIME is like 2022:03:14 23:52:52 or 2023:04:05 06:07:08.0900000333786011Z (the
 	# Z in the latter may be a bug) or 2025:05:21 17:58:24-08:00
 	# or 2026:04:30 20:31:36-07:00 DST
